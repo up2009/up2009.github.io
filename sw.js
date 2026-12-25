@@ -1,5 +1,6 @@
-var C='up-v1';
-self.addEventListener('install',function(){self.skipWaiting()});
-self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim())});
+var C='up-v2';
+var P=["./","404.html","bongbong.html","chung.css","chung.js","cottruyen.html","doanchu.html","dovui2.html","en.html","faq.html","ghep.html","giaithuong.html","hautruong.html","huyhieu.html","index.html","lichsu.js","nhanvat.html","nhaymay.html","nhonhip.html","phieuluu.html","phim.html","sotay.html","thiennhien.html","thiep.html","thoigian.html","thucong.html","tomau.html","truot.html","manifest.json","icon.svg","icon-192.png"];
+self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return Promise.all(P.map(function(u){return c.add(u).catch(function(){})}))}))});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n.indexOf('up-')===0&&n!==C}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
 e.respondWith(fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open(C).then(function(c){c.put(r,cp)})}return res}).catch(function(){return caches.match(r,{ignoreSearch:true}).then(function(m){return m||caches.match('index.html')})}))});
