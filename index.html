@@ -4,6 +4,7 @@
 <link rel="canonical" href="https://up2009.github.io/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='12' rx='10' ry='11' fill='%23ff5d73'/><path d='M13 22l3 4 3-4z' fill='%23ffb703'/><rect x='12' y='26' width='8' height='5' fill='%238d5a2b'/></svg>">
 <meta property="og:title" content="Up (2009) – Trang người hâm mộ"><meta property="og:description" content="Thông tin phim, đố vui và trò chơi phiêu lưu."><meta property="og:type" content="website">
+<meta property="og:url" content="https://up2009.github.io/"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"UP 2009 · Fan","url":"https://up2009.github.io/","inLanguage":"vi","description":"Trang người hâm mộ không chính thức về phim Up (2009).","about":{"@type":"Movie","name":"Up","alternateName":"Vút bay","datePublished":"2009"}}</script>
 <style>
 :root{--bg:#0f2547;--card:#18345f;--ink:#f4f8ff;--mut:#b7c8e6;--acc:#ffb703}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -60,11 +61,17 @@ footer{max-width:960px;margin:2.5rem auto 0;padding:1rem;color:var(--mut);font-s
 <script>
 (function(){
 var c=document.getElementById('c'),x=c.getContext('2d'),W=c.width,H=c.height;
-var st='ready',y,vy,obs,stars,score,speed,t,hold=false,best=0,last=0,deadAt=0;
+var k=1,px=130,sf=1,hid=false,st='ready',y,vy,obs,stars,score,speed,t,hold=false,best=0,last=0,deadAt=0;
 try{best=+localStorage.getItem('up_best')||0}catch(e){}
 function reset(){y=H/2;vy=0;obs=[];stars=[];score=0;speed=190;t=0}
 reset();
-function press(e){if(e)e.preventDefault();hold=true;if(st==='ready'||(st==='over'&&performance.now()-deadAt>600)){reset();st='play'}}
+function top0(){var h=document.querySelector('header');return h&&getComputedStyle(h).position==='sticky'?h.offsetHeight:0}
+function fit(){var p=innerWidth<=600&&innerHeight>innerWidth,nw=p?420:720,nh=p?560:420;
+ if(c.width!==nw||c.height!==nh){c.width=W=nw;c.height=H=nh;st='ready';hold=false;k=H/420;reset()}
+ k=H/420;px=p?90:130;sf=p?.75:1;var t=top0();c.style.width='min(100%, '+Math.max(280,Math.round((innerHeight-t-12)*W/H))+'px)';c.style.margin='0 auto';c.style.scrollMarginTop=(t+6)+'px'}
+addEventListener('resize',fit);addEventListener('load',fit);
+c.style.userSelect=c.style.webkitUserSelect='none';c.style.webkitTouchCallout='none';c.style.webkitTapHighlightColor='transparent';c.addEventListener('contextmenu',function(e){e.preventDefault()});
+function press(e){if(e)e.preventDefault();hold=true;if(st==='ready'||(st==='over'&&performance.now()-deadAt>600)){reset();st='play';var r=c.getBoundingClientRect();if(e&&e.pointerType==='touch'&&(r.top<top0()||r.bottom>innerHeight))c.scrollIntoView({block:'start'})}}
 function release(){hold=false}
 c.addEventListener('pointerdown',press);window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);
 function inView(){var r=c.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
@@ -73,28 +80,28 @@ window.addEventListener('keyup',function(e){if(e.code==='Space')release()});
 window.addEventListener('blur',release);
 function end(){st='over';deadAt=performance.now();if(score>best){best=score;try{localStorage.setItem('up_best',best)}catch(e){}}}
 function spawn(){
- if(Math.random()<.55){var h=80+Math.random()*130;obs.push({k:'m',x:W+80,w:90+Math.random()*60,h:h})}
- else obs.push({k:'c',x:W+80,y:40+Math.random()*150,r:30});
- var sy=60+Math.random()*180,o=obs[obs.length-1];if(o.k==='c'&&Math.abs(sy-o.y)<70)sy=o.y+90;
- stars.push({x:W+230,y:sy})}
+ if(Math.random()<.55){var h=(80+Math.random()*130)*k;obs.push({k:'m',x:W+80,w:90+Math.random()*60,h:h})}
+ else obs.push({k:'c',x:W+80,y:40+Math.random()*150*k,r:30});
+ var sy=60+Math.random()*180*k,o=obs[obs.length-1];if(o.k==='c'&&Math.abs(sy-o.y)<70)sy=o.y+90;
+ stars.push({x:W+(W<600?150:230),y:sy})}
 function update(d){
  vy+=(hold?-620:520)*d;vy=Math.max(-240,Math.min(280,vy));y+=vy*d;
  if(y<28){y=28;vy=0}if(y>H-36)return end();
  t-=d;if(t<=0){spawn();t=Math.max(1.05,1.7-score*.015)}
- speed=Math.min(330,190+score*4);var px=130;
+ speed=Math.min(330,190+score*4)*sf;
  obs.forEach(function(o){o.x-=speed*d;
   if(o.k==='m'){var dx=Math.abs(px-o.x);if(dx<o.w/2&&y+30>H-o.h*(1-dx/(o.w/2)))end()}
   else if(Math.hypot((px-o.x)/1.5,y-o.y)<o.r+6)end()});
  stars.forEach(function(s){s.x-=speed*d;if(!s.got&&Math.hypot(px-s.x,y+6-s.y)<34){s.got=true;score++}});
  obs=obs.filter(function(o){return o.x>-160});stars=stars.filter(function(s){return s.x>-30&&!s.got})}
-function text(s,yy,size){x.font='bold '+size+'px system-ui,sans-serif';x.textAlign='center';x.lineWidth=5;x.strokeStyle='#0f2547';x.strokeText(s,W/2,yy);x.fillStyle='#fff';x.fillText(s,W/2,yy)}
+function text(s,yy,size){x.font='bold '+size+'px system-ui,sans-serif';var m=x.measureText(s).width;if(m>W-28)x.font='bold '+Math.floor(size*(W-28)/m)+'px system-ui,sans-serif';x.textAlign='center';x.lineWidth=5;x.strokeStyle='#0f2547';x.strokeText(s,W/2,yy);x.fillStyle='#fff';x.fillText(s,W/2,yy)}
 function draw(){
  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3a86d8');g.addColorStop(1,'#ffd9a0');x.fillStyle=g;x.fillRect(0,0,W,H);
  obs.forEach(function(o){
   if(o.k==='m'){x.fillStyle='#24508a';x.beginPath();x.moveTo(o.x-o.w/2,H);x.lineTo(o.x,H-o.h);x.lineTo(o.x+o.w/2,H);x.fill()}
   else{x.fillStyle='#4a5672';[[-22,6,20],[0,-6,27],[24,6,20]].forEach(function(p){x.beginPath();x.arc(o.x+p[0],o.y+p[1],p[2],0,7);x.fill()});x.fillStyle='#ffe066';x.beginPath();x.moveTo(o.x,o.y+8);x.lineTo(o.x-10,o.y+28);x.lineTo(o.x,o.y+25);x.lineTo(o.x-4,o.y+40);x.lineTo(o.x+10,o.y+18);x.lineTo(o.x+1,o.y+20);x.fill()}});
  x.font='26px system-ui';x.textAlign='center';stars.forEach(function(s){x.fillText('⭐',s.x,s.y+9)});
- x.save();x.translate(130,y);x.rotate(vy/2400);
+ x.save();x.translate(px,y);x.rotate(vy/2400);
  var env=function(){x.beginPath();x.moveTo(-7,16);x.bezierCurveTo(-13,9,-25,0,-25,-12);x.bezierCurveTo(-25,-26,-14,-35,0,-35);x.bezierCurveTo(14,-35,25,-26,25,-12);x.bezierCurveTo(25,0,13,9,7,16);x.closePath()};
  x.save();env();x.clip();x.fillStyle='#1f9d46';x.fillRect(-26,-36,52,53);
  [[19,'#ffcc1f'],[13,'#e8323c'],[7,'#1f9d46'],[2.5,'#ffcc1f']].forEach(function(g){x.fillStyle=g[1];x.beginPath();x.moveTo(0,-37);x.bezierCurveTo(g[0]*1.35,-30,g[0]*1.3,0,g[0]*.3,17);x.lineTo(-g[0]*.3,17);x.bezierCurveTo(-g[0]*1.3,0,-g[0]*1.35,-30,0,-37);x.fill()});
@@ -108,8 +115,9 @@ function draw(){
  text('⭐ '+score+'   Kỷ lục: '+best,34,22);
  if(st==='ready'){text('Khinh khí cầu vượt núi',170,34);text('Nhấn và giữ để cất cánh',215,22)}
  if(st==='over'){text('Hạ cánh rồi! Bạn nhặt được '+score+' sao',180,28);text('Nhấn để bay lại',225,22)}}
-function loop(ts){var d=Math.min(.05,(ts-last)/1000||0);last=ts;if(st==='play'){if(inView()&&!document.hidden)update(d)}draw();requestAnimationFrame(loop)}
-requestAnimationFrame(loop);
+function calm(on){if(on===hid)return;hid=on;document.querySelectorAll('#noelsnow,#noelfw,.sky').forEach(function(n){n.style.visibility=on?'hidden':''})}
+function loop(ts){calm(st==='play'&&inView());var d=Math.min(.05,(ts-last)/1000||0);last=ts;if(st==='play'){if(inView()&&!document.hidden)update(d)}draw();requestAnimationFrame(loop)}
+fit();requestAnimationFrame(loop);
 window.__g={step:function(d,h){hold=h;if(st==='play')update(d)},state:function(){return {st:st,score:score,y:y}},press:press};
 
 var Q=[['Hãng nào sản xuất phim Up?',['Pixar','DreamWorks','Ghibli','Illumination'],0],
