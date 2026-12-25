@@ -10,3 +10,12 @@ if(!msg)return;
 var bar=document.createElement('div');bar.id='noelbar';var s=document.createElement('span');s.textContent=msg;bar.appendChild(s);var a=document.createElement('a');a.href='thiep.html';a.textContent='💌 Tạo thiệp';bar.appendChild(a);
 h.parentNode.insertBefore(bar,h.nextSibling);
 })();
+(function(){
+var w=document.createElement('div');w.className='fab';
+function btn(t,l,fn){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',l);b.title=l;b.onclick=fn;w.appendChild(b);return b}
+var up=btn('⬆️','Lên đầu trang',function(){scrollTo({top:0,behavior:'smooth'})});up.hidden=true;
+btn('🔗','Chia sẻ trang này',function(){var b=this,u=location.href.split('?')[0];if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});return}if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){b.textContent='✅';setTimeout(function(){b.textContent='🔗'},1500)})});
+document.body.appendChild(w);
+addEventListener('scroll',function(){up.hidden=scrollY<600},{passive:true});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
