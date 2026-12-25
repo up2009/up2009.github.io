@@ -5,6 +5,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='12' rx='10' ry='11' fill='%23ff5d73'/><path d='M13 22l3 4 3-4z' fill='%23ffb703'/><rect x='12' y='26' width='8' height='5' fill='%238d5a2b'/></svg>">
 <meta property="og:title" content="Up (2009) – Trang người hâm mộ"><meta property="og:description" content="Thông tin phim, đố vui và trò chơi phiêu lưu."><meta property="og:type" content="website">
 <meta property="og:url" content="https://up2009.github.io/"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"UP 2009 · Fan","url":"https://up2009.github.io/","inLanguage":"vi","description":"Trang người hâm mộ không chính thức về phim Up (2009).","about":{"@type":"Movie","name":"Up","alternateName":"Vút bay","datePublished":"2009"}}</script>
+<script src="lichsu.js"></script>
 <style>
 :root{--bg:#0f2547;--card:#18345f;--ink:#f4f8ff;--mut:#b7c8e6;--acc:#ffb703}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -78,7 +79,7 @@ function inView(){var r=c.getBoundingClientRect();return r.bottom>0&&r.top<inner
 window.addEventListener('keydown',function(e){if(e.code==='Space'&&inView()&&!/BUTTON|SUMMARY|A|INPUT/.test(e.target.tagName))press(e)});
 window.addEventListener('keyup',function(e){if(e.code==='Space')release()});
 window.addEventListener('blur',release);
-function end(){st='over';deadAt=performance.now();if(score>best){best=score;try{localStorage.setItem('up_best',best)}catch(e){}}}
+function end(){st='over';deadAt=performance.now();if(window.LS&&score>0)LS.add('kkc',score,score+' sao');if(score>best){best=score;try{localStorage.setItem('up_best',best)}catch(e){}}}
 function spawn(){
  if(Math.random()<.55){var h=(80+Math.random()*130)*k;obs.push({k:'m',x:W+80,w:90+Math.random()*60,h:h})}
  else obs.push({k:'c',x:W+80,y:40+Math.random()*150*k,r:30});
@@ -117,7 +118,7 @@ function draw(){
  if(st==='over'){text('Hạ cánh rồi! Bạn nhặt được '+score+' sao',180,28);text('Nhấn để bay lại',225,22)}}
 function calm(on){if(on===hid)return;hid=on;document.querySelectorAll('#noelsnow,#noelfw,.sky').forEach(function(n){n.style.visibility=on?'hidden':''})}
 function loop(ts){calm(st==='play'&&inView());var d=Math.min(.05,(ts-last)/1000||0);last=ts;if(st==='play'){if(inView()&&!document.hidden)update(d)}draw();requestAnimationFrame(loop)}
-fit();requestAnimationFrame(loop);
+fit();requestAnimationFrame(loop);if(window.LS)LS.show(c,[['kkc','Khinh khí cầu']]);
 window.__g={step:function(d,h){hold=h;if(st==='play')update(d)},state:function(){return {st:st,score:score,y:y}},press:press};
 
 var Q=[['Hãng nào sản xuất phim Up?',['Pixar','DreamWorks','Ghibli','Illumination'],0],
@@ -129,8 +130,9 @@ var Q=[['Hãng nào sản xuất phim Up?',['Pixar','DreamWorks','Ghibli','Illum
 ['Up thắng mấy giải Oscar?',['1','2','3','5'],1],
 ['Phim mở màn liên hoan phim nào năm 2009?',['Venice','Berlin','Cannes','Toronto'],2]];
 var q=document.getElementById('qz'),i=0,right=0;
+if(window.LS)LS.show(q,[['quiz','Đố vui về phim']]);
 function show(){
- if(i>=Q.length){q.innerHTML='<h3>Bạn đúng '+right+'/'+Q.length+' câu '+(right>=7?'🏆':'✨')+'</h3><button class="btn" id="ag">Chơi lại</button>';document.getElementById('ag').onclick=function(){i=0;right=0;show()};return}
+ if(i>=Q.length){if(window.LS)LS.add('quiz',right,right+'/'+Q.length+' câu đúng');q.innerHTML='<h3>Bạn đúng '+right+'/'+Q.length+' câu '+(right>=7?'🏆':'✨')+'</h3><button class="btn" id="ag">Chơi lại</button>';document.getElementById('ag').onclick=function(){i=0;right=0;show()};return}
  var it=Q[i],answered=false;q.innerHTML='<p><b>Câu '+(i+1)+'/'+Q.length+':</b> '+it[0]+'</p>';
  it[1].forEach(function(a,k){var b=document.createElement('button');b.type='button';b.className='o';b.textContent=a;b.onclick=function(){if(answered)return;answered=true;
   if(k===it[2]){right++;b.className='o ok'}else{b.className='o no';q.querySelectorAll('.o')[it[2]].className='o ok'}
