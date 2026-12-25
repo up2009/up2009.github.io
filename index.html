@@ -6,59 +6,74 @@
 <meta property="og:title" content="Up (2009) – Trang người hâm mộ"><meta property="og:description" content="Thông tin phim, đố vui và trò chơi phiêu lưu."><meta property="og:type" content="website">
 <meta property="og:url" content="https://up2009.github.io/"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"UP 2009 · Fan","url":"https://up2009.github.io/","inLanguage":"vi","description":"Trang người hâm mộ không chính thức về phim Up (2009).","about":{"@type":"Movie","name":"Up","alternateName":"Vút bay","datePublished":"2009"}}</script>
 <script src="lichsu.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap">
 <style>
-:root{--bg:#0f2547;--card:#18345f;--ink:#f4f8ff;--mut:#b7c8e6;--acc:#ffb703}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--acc)}header{position:sticky;top:0;z-index:5;background:#0f2547f2;display:flex;flex-wrap:wrap;gap:.3rem 1rem;justify-content:space-between;padding:.6rem 1rem}
-header a{color:var(--ink);text-decoration:none;margin-right:.8rem;font-size:.95rem}
-.hero{text-align:center;padding:4rem 1rem 0;background:linear-gradient(#3a86d8,#8ec5ff 70%,#ffd9a0)}
-.hero h1{font-size:clamp(2.2rem,8vw,4.2rem);margin:0;color:#0f2547;line-height:1.1}.hero p{color:#0f2547;max-width:620px;margin:.8rem auto;font-weight:600}
-.btn{display:inline-block;background:var(--acc);color:#2b1d00;border:0;border-radius:999px;padding:.65rem 1.2rem;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;margin:.3rem}
-.hero svg{display:block;width:calc(100% + 2rem);margin:0 -1rem;height:150px}
-section{max-width:960px;margin:0 auto;padding:2.5rem 1rem 0}h2{color:var(--acc);margin:0 0 .8rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}.card{background:var(--card);border-radius:16px;padding:1rem 1.2rem}.card h3{margin:.1rem 0 .3rem}
-table{width:100%;border-collapse:collapse}td{padding:.45rem .5rem;border-bottom:1px solid #ffffff22;vertical-align:top}td:first-child{color:var(--mut);width:38%}
-details{background:var(--card);border-radius:14px;padding:.8rem 1rem}summary{cursor:pointer;font-weight:700}
-canvas{display:block;width:100%;max-width:720px;margin:0 auto;border-radius:16px;touch-action:none;cursor:pointer;background:#8ec5ff}
-#qz button.o{display:block;width:100%;text-align:left;margin:.4rem 0;background:#0f2547;color:var(--ink);border:1px solid #ffffff33;border-radius:10px;padding:.6rem .8rem;font:inherit;cursor:pointer}
-#qz button.ok{background:#1f7a4d}#qz button.no{background:#a63d3d}
-.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4}.sky i{position:absolute;bottom:-80px;width:30px;height:38px;border-radius:50%;background:var(--c);left:var(--l);opacity:.55;animation:rise var(--d) linear var(--w) infinite}.sky i::after{content:'';position:absolute;left:50%;top:38px;width:1px;height:34px;background:#fff9}@keyframes rise{to{transform:translate(30px,-115vh)}}@media(prefers-reduced-motion:reduce){.sky{display:none}}
-footer{max-width:960px;margin:2.5rem auto 0;padding:1rem;color:var(--mut);font-size:.88rem;border-top:1px solid #ffffff22}
+:root{--navy:#14285a;--paper:#fffdf8;--sun:#ffc53d;--coral:#ff6b6b;--ink:#f4f8ff;--disp:"Baloo 2",ui-rounded,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0e1838;color:var(--navy);font:16px/1.7 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:#1557b0}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:#fffdf8ee;box-shadow:0 2px 14px #14285a22;display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:center;justify-content:space-between;padding:.45rem 1rem}
+header b{font:800 1.15rem var(--disp)}header a{display:inline-block;color:var(--navy);text-decoration:none;font-size:.9rem;padding:.1rem .55rem;border-radius:999px}header a:hover{background:var(--sun)}
+h1,h2,h3{font-family:var(--disp);line-height:1.25}h2{font-size:clamp(1.7rem,5vw,2.4rem);margin:0 0 1.2rem;text-align:center}h3{margin:0 0 .2rem;font-size:1.25rem}
+section{position:relative;padding:3.5rem 1rem}.in{max-width:940px;margin:0 auto;position:relative}
+.hero{position:relative;overflow:hidden;background:linear-gradient(#3f8fe3,#8ec5ff 60%,#cfe8ff);min-height:min(78vh,640px);display:flex;align-items:center;padding:3rem 1rem 9rem}
+.hero .in{width:100%;display:grid;grid-template-columns:1.25fr .75fr;gap:1rem;align-items:center;z-index:2}
+.hero h1{font-size:clamp(4rem,15vw,9rem);font-weight:800;margin:0;line-height:1;color:#fff;text-shadow:0 6px 0 #14285a33}
+.hero h1 small{display:block;font-size:.3em;color:var(--navy);text-shadow:none}
+.hero p{max-width:470px;font-weight:600;margin:1rem 0 1.3rem}
+.btn{display:inline-block;background:var(--sun);color:#2b1d00;border:0;border-radius:999px;padding:.7rem 1.4rem;font:600 1rem "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;text-decoration:none;margin:0 .5rem .6rem 0;box-shadow:0 4px 0 #b7820f}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b7820f}.btn.alt{background:#fff;box-shadow:0 4px 0 #9bb8da}
+.big{width:100%;max-width:270px;justify-self:center;animation:bob 7s ease-in-out infinite;filter:drop-shadow(0 18px 14px #14285a40)}
+.far{position:absolute;width:54px;animation:bob 9s ease-in-out infinite;opacity:.85}
+@keyframes bob{50%{transform:translateY(-16px)}}
+.cloud{position:absolute;fill:#fff;animation:drift 60s linear infinite alternate}@keyframes drift{to{transform:translateX(90px)}}
+.land{position:absolute;left:0;bottom:-1px;width:100%;height:130px;z-index:1}
+#phim{background:linear-gradient(#cfe8ff,#bfe0ff)}
+.ticket{display:grid;grid-template-columns:1fr 190px;background:var(--paper);border-radius:22px;box-shadow:0 14px 34px #14285a2e}
+.ticket dl{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.5rem;margin:0;padding:1.6rem}.ticket dt{font-size:.82rem;color:#5a6b91}.ticket dd{margin:0;font-weight:600;line-height:1.45}
+.stub{border-left:3px dashed #9bb8da;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--sun);border-radius:0 22px 22px 0;font:800 3rem/1 var(--disp);text-align:center;padding:1rem}
+.stub span{font-size:1.1rem;margin-top:.4rem}.stub::before,.stub::after{content:'';position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:#c6e3ff}.stub::before{top:-12px}.stub::after{bottom:-12px}
+#truyen{background:linear-gradient(#bfe0ff,#ffe2b0)}
+.story{max-width:680px;margin:0 auto;background:var(--paper);border-radius:28px;padding:1.6rem 1.8rem;box-shadow:0 14px 34px #14285a24;font-size:1.06rem}.story p{margin:.2rem 0 1rem}
+details{border-top:2px dashed #9bb8da;padding-top:.8rem}summary{cursor:pointer;font-weight:600}details p{margin-top:.8rem}
+#nhanvat{background:linear-gradient(#ffe2b0,#ffbd96)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.who{background:var(--paper);border-radius:20px;padding:1.1rem;display:grid;grid-template-columns:52px 1fr;gap:.9rem;box-shadow:0 8px 22px #7a2e1a22}.who p{margin:0;line-height:1.55}.who small{color:#5a6b91}
+.who i{width:50px;height:60px;border-radius:50% 50% 48% 48%;background:var(--c);position:relative;display:grid;place-items:center;font:800 1.5rem var(--disp);font-style:normal;color:var(--navy);box-shadow:inset -8px -9px 0 #0000001f}
+.who i::after{content:'';position:absolute;top:59px;left:25px;width:1.5px;height:24px;background:#14285a66}
+#thuong{background:linear-gradient(#ffbd96 0%,#e98d94 40%,#5b4a8e)}
+.win{background:var(--paper);border-radius:20px;padding:1.4rem 1.1rem;text-align:center;box-shadow:0 10px 26px #2a154533}.win b{display:block;margin:0 auto .7rem;width:66px;height:66px;border-radius:50%;background:var(--sun);border:5px double #fff;font:800 2rem/56px var(--disp)}.win p{margin:0;line-height:1.55}
+#thuong .grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+#game{background:linear-gradient(#5b4a8e,#24306a 55%,#16224d);color:var(--ink)}#game .in>p{max-width:680px;margin:0 auto 1.2rem;text-align:center}
+canvas{display:block;width:100%;max-width:720px;margin:0 auto;border-radius:18px;border:4px solid #fff;touch-action:none;cursor:pointer;background:#8ec5ff;box-shadow:0 18px 44px #0008}
+#dovui{color:var(--ink);background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,#0000),radial-gradient(1px 1px at 90px 120px,#fffb,#0000),radial-gradient(2px 2px at 160px 70px,#ffe9a8,#0000),radial-gradient(1px 1px at 210px 180px,#fff9,#0000),linear-gradient(#16224d,#0e1838);background-size:230px 210px,230px 210px,230px 210px,230px 210px,100% 100%}
+.card{max-width:640px;margin:0 auto;background:var(--paper);color:var(--navy);border-radius:22px;padding:1.2rem 1.4rem}
+#qz button.o{display:block;width:100%;text-align:left;margin:.5rem 0;background:#eef4ff;color:var(--navy);border:2px solid #c3d5f2;border-radius:14px;padding:.65rem .9rem;font:inherit;cursor:pointer}
+#qz button.o:hover:not([disabled]){border-color:var(--sun)}#qz button.ok{background:#1f7a4d;border-color:#1f7a4d;color:#fff}#qz button.no{background:#a63d3d;border-color:#a63d3d;color:#fff}
+.lsbox{color:var(--ink)}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4}.sky i{position:absolute;bottom:-80px;width:24px;height:30px;border-radius:50%;background:var(--c);left:var(--l);opacity:.6;animation:rise var(--d) linear var(--w) infinite}.sky i::after{content:'';position:absolute;left:50%;top:30px;width:1px;height:30px;background:#fff9}@keyframes rise{to{transform:translate(30px,-115vh)}}
+footer{background:#0e1838;color:#b7c8e6;font-size:.88rem;padding:1.5rem 1rem 2rem}footer div{max-width:940px;margin:0 auto;border-top:1px solid #ffffff22;padding-top:1rem}footer a{color:var(--sun)}
+@media(max-width:640px){.hero .in{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.big{max-width:150px;grid-row:1}.far{display:none}.ticket{grid-template-columns:1fr}.stub{border-left:0;border-top:3px dashed #9bb8da;border-radius:0 0 22px 22px}.stub::before,.stub::after{display:none}.ticket dl{gap:.9rem}header a{font-size:.8rem;padding:0 .22rem}header{padding:.35rem .6rem}.sky i{opacity:.4}}
+@media(prefers-reduced-motion:reduce){.sky{display:none}.big,.far,.cloud{animation:none}html{scroll-behavior:auto}}
 </style></head><body>
 <div class="sky" aria-hidden="true"><i style="--l:3%;--c:#ff5d73;--d:19s;--w:-2s"></i><i style="--l:11%;--c:#ffb703;--d:27s;--w:-14s"></i><i style="--l:24%;--c:#4cc9a6;--d:23s;--w:-8s"></i><i style="--l:71%;--c:#b185ff;--d:25s;--w:-4s"></i><i style="--l:83%;--c:#ff8c42;--d:21s;--w:-12s"></i><i style="--l:92%;--c:#5ab8ff;--d:29s;--w:-20s"></i></div>
 <header><b>🎈 UP 2009 · Fan</b><nav><a href="#phim">Phim</a><a href="#truyen">Cốt truyện</a><a href="#nhanvat">Nhân vật</a><a href="#thuong">Giải thưởng</a><a href="#game">Trò chơi</a><a href="#dovui">Đố vui</a></nav></header>
-<div class="hero"><h1>Up (2009)</h1><p>“Vút bay”: bộ phim hoạt hình của Pixar, do Disney phát hành, kể rằng chẳng bao giờ là quá muộn cho một chuyến phiêu lưu.</p><a class="btn" href="#game">🎮 Chơi ngay</a><a class="btn" href="#dovui">🧠 Đố vui</a>
-<svg viewBox="0 0 800 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150V95l110-60 90 55 120-80 130 90 100-50 120 55 130-70v115z" fill="#24508a"/><path d="M0 150v-35l160-45 140 50 180-60 150 55 170-30v65z" fill="#0f2547"/></svg></div>
+<div class="hero"><svg class="cloud" style="top:3%;left:30%;width:160px;opacity:.7" viewBox="0 0 200 80" aria-hidden="true"><path d="M30 76a28 28 0 010-56 40 40 0 0172-4 30 30 0 0150 16 23 23 0 0118 44z"/></svg><svg class="cloud" style="top:24%;right:6%;width:130px;opacity:.65;animation-duration:45s" viewBox="0 0 200 80" aria-hidden="true"><path d="M30 76a28 28 0 010-56 40 40 0 0172-4 30 30 0 0150 16 23 23 0 0118 44z"/></svg><svg class="cloud" style="bottom:16%;left:38%;width:250px;opacity:.55;animation-duration:80s" viewBox="0 0 200 80" aria-hidden="true"><path d="M30 76a28 28 0 010-56 40 40 0 0172-4 30 30 0 0150 16 23 23 0 0118 44z"/></svg><svg class="far" style="top:12%;left:52%" viewBox="0 0 200 290" aria-hidden="true"><path fill="#4cc9a6" d="M100 8C47 8 14 47 14 96c0 46 38 74 62 104h48c24-30 62-58 62-104C186 47 153 8 100 8z"/><path fill="#fff" d="M100 8C68 8 48 47 48 96c0 46 20 76 37 104h30c17-28 37-58 37-104C152 47 132 8 100 8z"/><path fill="#4cc9a6" d="M100 8C88 8 81 47 81 96c0 46 8 76 14 104h10c6-28 14-58 14-104C119 47 112 8 100 8z"/><path stroke="#14285a" stroke-width="2" fill="none" d="M76 200l8 44M124 200l-8 44M95 200l2 44M105 200l-2 44"/><rect x="76" y="242" width="48" height="34" rx="7" fill="#a86b32"/><rect x="72" y="240" width="56" height="9" rx="4" fill="#6e421b"/></svg><svg class="far" style="top:46%;right:3%;width:40px;animation-delay:-4s" viewBox="0 0 200 290" aria-hidden="true"><path fill="#b185ff" d="M100 8C47 8 14 47 14 96c0 46 38 74 62 104h48c24-30 62-58 62-104C186 47 153 8 100 8z"/><path fill="#ffe08a" d="M100 8C68 8 48 47 48 96c0 46 20 76 37 104h30c17-28 37-58 37-104C152 47 132 8 100 8z"/><path fill="#b185ff" d="M100 8C88 8 81 47 81 96c0 46 8 76 14 104h10c6-28 14-58 14-104C119 47 112 8 100 8z"/><path stroke="#14285a" stroke-width="2" fill="none" d="M76 200l8 44M124 200l-8 44M95 200l2 44M105 200l-2 44"/><rect x="76" y="242" width="48" height="34" rx="7" fill="#a86b32"/><rect x="72" y="240" width="56" height="9" rx="4" fill="#6e421b"/></svg><div class="in"><div><h1>Up<small>Vút bay (2009)</small></h1><p>Bộ phim hoạt hình của Pixar, do Disney phát hành, kể rằng chẳng bao giờ là quá muộn cho một chuyến phiêu lưu.</p><a class="btn" href="#game">🎮 Chơi ngay</a><a class="btn alt" href="#dovui">🧠 Đố vui</a></div><svg class="big" viewBox="0 0 200 290" aria-hidden="true"><path fill="#ff6b6b" d="M100 8C47 8 14 47 14 96c0 46 38 74 62 104h48c24-30 62-58 62-104C186 47 153 8 100 8z"/><path fill="#ffc53d" d="M100 8C68 8 48 47 48 96c0 46 20 76 37 104h30c17-28 37-58 37-104C152 47 132 8 100 8z"/><path fill="#2fb3a0" d="M100 8C88 8 81 47 81 96c0 46 8 76 14 104h10c6-28 14-58 14-104C119 47 112 8 100 8z"/><path stroke="#14285a" stroke-width="2" fill="none" d="M76 200l8 44M124 200l-8 44M95 200l2 44M105 200l-2 44"/><rect x="76" y="242" width="48" height="34" rx="7" fill="#a86b32"/><rect x="72" y="240" width="56" height="9" rx="4" fill="#6e421b"/></svg></div><svg class="land" viewBox="0 0 800 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 130V70l90-42 80 40 120-58 110 66 100-40 130 46 90-52 80 34v66z" fill="#7fb0e6"/><path d="M0 130V104l120-36 130 40 150-48 140 46 150-32 110 24v32z" fill="#cfe8ff"/></svg></div>
 
-<section id="phim"><h2>Thông tin phim</h2><div class="card"><table>
-<tr><td>Hãng sản xuất</td><td>Pixar Animation Studios</td></tr><tr><td>Phát hành</td><td>Walt Disney Pictures</td></tr>
-<tr><td>Đạo diễn</td><td>Pete Docter (đồng đạo diễn: Bob Peterson)</td></tr><tr><td>Nhà sản xuất</td><td>Jonas Rivera</td></tr>
-<tr><td>Âm nhạc</td><td>Michael Giacchino</td></tr><tr><td>Ra mắt</td><td>13/5/2009 tại LHP Cannes; 29/5/2009 tại Mỹ</td></tr>
-<tr><td>Thời lượng</td><td>96 phút</td></tr><tr><td>Doanh thu toàn cầu</td><td>Khoảng 735 triệu USD</td></tr></table></div></section>
+<section id="phim"><div class="in"><h2>Thông tin phim</h2><div class="ticket"><dl><div><dt>Hãng sản xuất</dt><dd>Pixar Animation Studios</dd></div><div><dt>Phát hành</dt><dd>Walt Disney Pictures</dd></div><div><dt>Đạo diễn</dt><dd>Pete Docter (đồng đạo diễn: Bob Peterson)</dd></div><div><dt>Nhà sản xuất</dt><dd>Jonas Rivera</dd></div><div><dt>Âm nhạc</dt><dd>Michael Giacchino</dd></div><div><dt>Ra mắt</dt><dd>13/5/2009 tại LHP Cannes; 29/5/2009 tại Mỹ</dd></div><div><dt>Thời lượng</dt><dd>96 phút</dd></div><div><dt>Doanh thu toàn cầu</dt><dd>Khoảng 735 triệu USD</dd></div></dl><div class="stub">2009<span>Chuyến bay phiêu lưu</span></div></div></div></section>
 
-<section id="truyen"><h2>Cốt truyện</h2><p>Carl Fredricksen và Ellie cùng mê phiêu lưu từ nhỏ. Hai người lớn lên, cưới nhau và luôn mơ được đến Thác Thiên Đường ở Nam Mỹ, nhưng cuộc sống cứ làm chuyến đi lùi lại. Khi còn một mình ở tuổi 78 và sắp phải rời ngôi nhà đầy kỷ niệm, ông quyết định lên đường theo cách không ai ngờ tới. Ông không biết rằng mình mang theo một vị khách: cậu bé Russell.</p>
-<details><summary>⚠️ Xem phần tiếp theo (tiết lộ nội dung)</summary><p>Ở Nam Mỹ, hai ông cháu gặp chim lạ Kevin và chú chó biết “nói” Dug, rồi chạm trán Charles Muntz, nhà thám hiểm từng là thần tượng của Carl nhưng nay bị ám ảnh bởi việc săn con chim. Carl dần hiểu rằng cuộc đời bên Ellie đã là một chuyến phiêu lưu trọn vẹn, và giờ ông còn những người mới cần mình.</p></details></section>
+<section id="truyen"><div class="in"><h2>Cốt truyện</h2><div class="story"><p>Carl Fredricksen và Ellie cùng mê phiêu lưu từ nhỏ. Hai người lớn lên, cưới nhau và luôn mơ được đến Thác Thiên Đường ở Nam Mỹ, nhưng cuộc sống cứ làm chuyến đi lùi lại. Khi còn một mình ở tuổi 78 và sắp phải rời ngôi nhà đầy kỷ niệm, ông quyết định lên đường theo cách không ai ngờ tới. Ông không biết rằng mình mang theo một vị khách: cậu bé Russell.</p>
+<details><summary>⚠️ Xem phần tiếp theo (tiết lộ nội dung)</summary><p>Ở Nam Mỹ, hai ông cháu gặp chim lạ Kevin và chú chó biết “nói” Dug, rồi chạm trán Charles Muntz, nhà thám hiểm từng là thần tượng của Carl nhưng nay bị ám ảnh bởi việc săn con chim. Carl dần hiểu rằng cuộc đời bên Ellie đã là một chuyến phiêu lưu trọn vẹn, và giờ ông còn những người mới cần mình.</p></details></div></div></section>
 
-<section id="nhanvat"><h2>Nhân vật và giọng lồng tiếng</h2><div class="grid">
-<div class="card"><h3>Carl Fredricksen</h3><p>Ông lão khó tính mà ấm áp.<br><small>Ed Asner</small></p></div>
-<div class="card"><h3>Russell</h3><p>Cậu bé hướng đạo nhiệt tình.<br><small>Jordan Nagai</small></p></div>
-<div class="card"><h3>Dug</h3><p>Chú chó trung thành, dễ mất tập trung.<br><small>Bob Peterson</small></p></div>
-<div class="card"><h3>Charles Muntz</h3><p>Nhà thám hiểm đánh mất chính mình.<br><small>Christopher Plummer</small></p></div>
-<div class="card"><h3>Ellie</h3><p>Người bạn đời và ngọn lửa phiêu lưu của Carl.<br><small>Elie Docter (lúc nhỏ)</small></p></div>
-<div class="card"><h3>Kevin</h3><p>Loài chim lớn, sặc sỡ và hiếm gặp.</p></div></div></section>
+<section id="nhanvat"><div class="in"><h2>Nhân vật và giọng lồng tiếng</h2><div class="grid"><div class="who"><i style="--c:#8fc4ff" aria-hidden="true">C</i><div><h3>Carl Fredricksen</h3><p>Ông lão khó tính mà ấm áp.<br><small>Ed Asner</small></p></div></div><div class="who"><i style="--c:#ffc53d" aria-hidden="true">R</i><div><h3>Russell</h3><p>Cậu bé hướng đạo nhiệt tình.<br><small>Jordan Nagai</small></p></div></div><div class="who"><i style="--c:#6fdcc0" aria-hidden="true">D</i><div><h3>Dug</h3><p>Chú chó trung thành, dễ mất tập trung.<br><small>Bob Peterson</small></p></div></div><div class="who"><i style="--c:#c7a6ff" aria-hidden="true">C</i><div><h3>Charles Muntz</h3><p>Nhà thám hiểm đánh mất chính mình.<br><small>Christopher Plummer</small></p></div></div><div class="who"><i style="--c:#ff9db0" aria-hidden="true">E</i><div><h3>Ellie</h3><p>Người bạn đời và ngọn lửa phiêu lưu của Carl.<br><small>Elie Docter (lúc nhỏ)</small></p></div></div><div class="who"><i style="--c:#ffa766" aria-hidden="true">K</i><div><h3>Kevin</h3><p>Loài chim lớn, sặc sỡ và hiếm gặp.</p></div></div></div></div></section>
 
-<section id="thuong"><h2>Giải thưởng và dấu mốc</h2><div class="grid">
-<div class="card"><h3>🏆 2 giải Oscar</h3><p>Phim hoạt hình xuất sắc nhất và Nhạc phim gốc xuất sắc nhất, trên tổng số 5 đề cử.</p></div>
-<div class="card"><h3>🎬 Đề cử Phim hay nhất</h3><p>Là phim hoạt hình thứ hai được đề cử hạng mục này, sau Beauty and the Beast.</p></div>
-<div class="card"><h3>🇫🇷 Mở màn Cannes</h3><p>Phim hoạt hình và phim 3D đầu tiên được chọn mở màn liên hoan phim.</p></div>
-<div class="card"><h3>🌐 2 Quả cầu vàng</h3><p>Phim hoạt hình và Nhạc phim.</p></div></div></section>
+<section id="thuong"><div class="in"><h2>Giải thưởng và dấu mốc</h2><div class="grid"><div class="win"><b aria-hidden="true">🏆</b><h3>2 giải Oscar</h3><p>Phim hoạt hình xuất sắc nhất và Nhạc phim gốc xuất sắc nhất, trên tổng số 5 đề cử.</p></div><div class="win"><b aria-hidden="true">🎬</b><h3>Đề cử Phim hay nhất</h3><p>Là phim hoạt hình thứ hai được đề cử hạng mục này, sau Beauty and the Beast.</p></div><div class="win"><b aria-hidden="true">🇫🇷</b><h3>Mở màn Cannes</h3><p>Phim hoạt hình và phim 3D đầu tiên được chọn mở màn liên hoan phim.</p></div><div class="win"><b aria-hidden="true">🌐</b><h3>2 Quả cầu vàng</h3><p>Phim hoạt hình và Nhạc phim.</p></div></div></div></section>
 
-<section id="game"><h2>Trò chơi: Khinh khí cầu vượt núi</h2><p>Trò chơi tự sáng tác, lấy cảm hứng từ tinh thần phiêu lưu. <b>Giữ</b> chuột, ngón tay hoặc phím Space để đốt lửa bay lên, thả ra để hạ xuống. Nhặt sao ⭐, tránh núi và mây giông.</p>
-<canvas id="c" width="720" height="420" aria-label="Trò chơi khinh khí cầu"></canvas></section>
+<section id="game"><div class="in"><h2>Trò chơi: Khinh khí cầu vượt núi</h2><p>Trò chơi tự sáng tác, lấy cảm hứng từ tinh thần phiêu lưu. <b>Giữ</b> chuột, ngón tay hoặc phím Space để đốt lửa bay lên, thả ra để hạ xuống. Nhặt sao ⭐, tránh núi và mây giông.</p>
+<canvas id="c" width="720" height="420" aria-label="Trò chơi khinh khí cầu"></canvas></div></section>
 
-<section id="dovui"><h2>Đố vui về phim</h2><div class="card" id="qz"></div></section>
+<section id="dovui"><div class="in"><h2>Đố vui về phim</h2><div class="card" id="qz"></div></div></section>
 
-<footer>Đây là trang của người hâm mộ, <b>không chính thức</b>, không liên kết với Disney hay Pixar. Tên phim và nhân vật thuộc về chủ sở hữu tương ứng. Trang không dùng hình ảnh, âm nhạc hay đoạn phim nào của tác phẩm. Hãy xem phim qua các kênh phát hành hợp pháp.<br>Liên hệ: <a href="mailto:thanhdt@live.com">thanhdt@live.com</a></footer>
+<footer><div>Đây là trang của người hâm mộ, <b>không chính thức</b>, không liên kết với Disney hay Pixar. Tên phim và nhân vật thuộc về chủ sở hữu tương ứng. Trang không dùng hình ảnh, âm nhạc hay đoạn phim nào của tác phẩm. Hãy xem phim qua các kênh phát hành hợp pháp.<br>Liên hệ: <a href="mailto:thanhdt@live.com">thanhdt@live.com</a></div></footer>
 <script>
 (function(){
 var c=document.getElementById('c'),x=c.getContext('2d'),W=c.width,H=c.height;
