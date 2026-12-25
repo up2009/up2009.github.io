@@ -4,6 +4,7 @@ o=o||{};
 var anim=o.anim!==false;
 var P=o.pal||['#e8333c','#ffcc1f','#1f9d46'], band=o.band===undefined?'#fff4d6':o.band, dia=o.dia||['#e8333c','#1f9d46'], skirt=o.skirt||P[0];
 var flame=o.flame!==false, extra=o.extra!==false, NV='#14285a';
+var flag=o.flag!==undefined?!!o.flag:extra, fk=o.flagScale||1.15;
 function f(v){return Math.round(v*10)/10}
 var HW=[0,72,129,129,129,90,60,43,33,30], YS=[12,12,68,140,196,228,258,275,290,302];
 function xs(s,i){return f(150+HW[i]*s)}
@@ -18,7 +19,12 @@ for(i=0;i<30;i++){t=(lo+hi)/2;u=1-t;y=u*u*u*YS[seg[0]]+3*u*u*t*YS[seg[1]]+3*u*t*
 u=1-t;return u*u*u*HW[seg[0]]+3*u*u*t*HW[seg[1]]+3*u*t*t*HW[seg[2]]+t*t*t*HW[seg[3]]}
 function ring(Y,k){var r=rad(Y),pts=[],d;for(d=-90;d<=90;d+=7.5){var a=d*Math.PI/180;pts.push(f(150+r*Math.sin(a))+' '+f(Y-k*Math.cos(a)))}return pts}
 function bandPath(y0,y1,k){return 'M'+ring(y0,k).join('L')+'L'+ring(y1,k).reverse().join('L')+'Z'}
-balloonSVG.geo={f:f,slice:slice,ring:ring,bandPath:bandPath,rad:rad};
+// Vietnamese flag: 2:3 red field, yellow five-pointed star in the middle, one point up
+function vnFlag(k){var x0=194.5,y0=312,w=51*k,h=34*k,a=5*k,cx=x0+w/2,cy=y0+h/2,R=w/5,p=[],i,t,r;
+for(i=0;i<10;i++){t=(i*36-90)*Math.PI/180;r=i%2?R*.381966:R;p.push(f(cx+r*Math.cos(t))+' '+f(cy+r*Math.sin(t)))}
+return {pole:'M193.5 380L193.5 '+f(y0-2),top:f(y0-4),star:'M'+p.join('L')+'Z',
+cloth:'M'+x0+' '+y0+'Q'+f(x0+w/4)+' '+f(y0-a)+' '+f(cx)+' '+y0+'T'+f(x0+w)+' '+y0+'L'+f(x0+w)+' '+f(y0+h)+'Q'+f(x0+w*.75)+' '+f(y0+h+a)+' '+f(cx)+' '+f(y0+h)+'T'+x0+' '+f(y0+h)+'Z'}}
+balloonSVG.geo={f:f,slice:slice,ring:ring,bandPath:bandPath,rad:rad,flag:vnFlag};
 var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 440" width="300" height="440">';
 s+='<defs><radialGradient id="lt" gradientUnits="userSpaceOnUse" cx="98" cy="72" r="200"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".3" stop-color="#fff" stop-opacity=".18"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/></radialGradient>'
 +'<radialGradient id="eg" gradientUnits="userSpaceOnUse" cx="130" cy="124" r="190"><stop offset=".55" stop-color="#1a0d3a" stop-opacity="0"/><stop offset="1" stop-color="#1a0d3a" stop-opacity=".46"/></radialGradient>'
@@ -83,8 +89,9 @@ for(i=114;i<=186;i+=24)s+='<circle cx="'+i+'" cy="385" r="2.400" fill="#ffcc1f" 
 if(extra){
 // sand bags
 [[108,-1],[192,1]].forEach(function(q){var x=q[0];s+='<path d="M'+x+' 383q'+(q[1]*3)+' 6 '+(q[1]*1)+' 13" fill="none" stroke="#4a3423" stroke-width="1.5"/><path d="M'+(x+q[1])+' 395c-4 2 -10 11 -8 17c2 5 14 5 16 0c2 -6 -4 -15 -8 -17z" fill="#e2c08a" stroke="'+NV+'" stroke-width="1.6"/><path d="M'+(x+q[1]-4)+' 398h8" stroke="#8a5530" stroke-width="2" stroke-linecap="round"/><path d="M'+(x+q[1]-4)+' 408q3 3 8 1" fill="none" stroke="#b08a52" stroke-width="1.4"/>'});
-// pennant
-s+='<path d="M191 374L207 336" stroke="'+NV+'" stroke-width="2" stroke-linecap="round"/><path d="M207 336Q219 333 225 340T243 342Q233 347 226 347T202 348Z" fill="'+P[2]+'" stroke="'+NV+'" stroke-width="1.5" stroke-linejoin="round"/><circle cx="207.500" cy="335" r="2.800" fill="#ffcc1f" stroke="'+NV+'" stroke-width="1"/>';
+}
+if(flag){var F=vnFlag(fk);
+s+='<path d="'+F.pole+'" fill="none" stroke="'+NV+'" stroke-width="2.400" stroke-linecap="round"/><path d="'+F.cloth+'" fill="#da251d" stroke="#8a0f0c" stroke-width="1.100" stroke-linejoin="round"/><path d="'+F.star+'" fill="#ffff00"/><circle cx="193.500" cy="'+F.top+'" r="3" fill="#ffcc1f" stroke="'+NV+'" stroke-width="1"/>';
 }
 return s+'</svg>';
 }
